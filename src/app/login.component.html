@@ -1,0 +1,38 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+  <div class="field">
+    <label for="username">Brugernavn</label>
+    <input id="username" formControlName="username" />
+    <div class="error" *ngIf="username.touched && username.invalid">
+      <span *ngIf="username.errors?.['required']">Brugernavn er påkrævet.</span>
+      <span *ngIf="username.errors?.['minlength']">Brugernavn skal være mindst 3 tegn.</span>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="password">Adgangskode</label>
+    <input id="password" type="password" formControlName="password" />
+    <div class="error" *ngIf="password.touched && password.invalid">
+      <span *ngIf="password.errors?.['required']">Adgangskode er påkrævet.</span>
+      <span *ngIf="password.errors?.['minlength']">Adgangskode skal være mindst 6 tegn.</span>
+    </div>
+    <div class="error" *ngIf="(password.touched || submitAttempted) && password.errors?.['passwordContainsUsername']">
+      <span>Adgangskode må ikke indeholde brugernavn.</span>
+    </div>
+  </div>
+
+  <!-- show an accessible alert if the user tried to submit but the form is invalid -->
+  <div
+    class="form-alert"
+    *ngIf="submitAttempted && form.invalid"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    Der er fejl i formularen. Ret venligst de markerede felter før du prøver igen.
+  </div>
+
+  <div class="actions">
+    <!-- keep button enabled so users can attempt submit; validation is shown via the alert and field errors -->
+    <button type="submit">Log ind</button>
+  </div>
+</form>

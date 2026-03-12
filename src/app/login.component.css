@@ -1,0 +1,18 @@
+:host { display:block; }
+.login-form { display:flex; flex-direction:column; gap:0.75rem; max-width:320px; }
+.field { display:flex; flex-direction:column; }
+label { font-weight:600; margin-bottom:0.25rem; }
+input { padding:0.5rem; border:1px solid #d0d0d0; border-radius:4px; }
+.error { color:#b00020; font-size:0.875rem; margin-top:0.25rem; }
+.actions { margin-top:0.5rem; }
+button { padding:0.5rem 0.75rem; border-radius:4px; border:none; background:#0b63ff; color:#fff; }
+button[disabled] { background:#9bb7ff; }
+
+.form-alert {
+	background: #fff4e5; /* light warning background */
+	border: 1px solid #ffb74d;
+	color: #5a3d00;
+	padding: 0.5rem;
+	border-radius: 4px;
+	font-size: 0.95rem;
+}
